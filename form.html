@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran - Sekolah Profesional Premium</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font: Inter (lebih modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            min-height: 100vh;
+        }
+        
+        /* Gradient Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4CA46 50%, #D4AF37 100%);
+            background-size: 200% 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+        .btn-gold:hover {
+            background-position: 100% 0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        .btn-gold:hover::after {
+            left: 100%;
+        }
+        
+        /* Small Gold Button */
+        .btn-gold-sm {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4CA46 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+            border: none;
+        }
+        .btn-gold-sm:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.25);
+        }
+        
+        /* Navy Background & Text */
+        .bg-navy { 
+            background: linear-gradient(135deg, #001a33 0%, #00264d 100%);
+        }
+        .text-navy { 
+            color: #001a33; 
+        }
+        
+        /* Modern Card with Gradient Border */
+        .gradient-card {
+            background: white;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gradient-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #D4AF37, #00264d);
+        }
+        
+        /* Floating Labels Enhancement */
+        .floating-label {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .floating-label input,
+        .floating-label select,
+        .floating-label textarea {
+            padding-top: 1.8rem;
+            padding-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+        }
+        .floating-label input:hover,
+        .floating-label select:hover,
+        .floating-label textarea:hover {
+            border-color: #d1d5db;
+            background: white;
+        }
+        .floating-label input:focus,
+        .floating-label select:focus,
+        .floating-label textarea:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+            background: white;
+        }
+        .floating-label label {
+            position: absolute;
+            top: 1.1rem;
+            left: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .floating-label input:focus + label,
+        .floating-label input:not(:placeholder-shown) + label,
+        .floating-label select:focus + label,
+        .floating-label select:not([value=""]):valid + label,
+        .floating-label textarea:focus + label,
+        .floating-label textarea:not(:placeholder-shown) + label {
+            top: 0.5rem;
+            font-size: 0.8rem;
+            color: #D4AF37;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        /* Stats Card */
+        .stats-card {
+            background: white;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 31, 63, 0.1);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+        
+        /* File Upload Area */
+        .file-upload-area {
+            border: 2px dashed #e5e7eb;
+            transition: all 0.3s ease;
+            background: rgba(249, 250, 251, 0.5);
+        }
+        .file-upload-area:hover {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.03);
+        }
+        
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #D4AF37;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            bottom: -1rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #D4AF37, transparent);
+        }
+        
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .accordion-checkbox:checked ~ .accordion-content {
+            max-height: 500px;
+        }
+        
+        /* Toast Animation */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="w-full bg-white/90 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-navy rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 shadow-lg">
+                        <span class="text-white font-bold text-lg">SM</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold text-navy">SMK<span class="text-yellow-600">MBP</span></span>
+                        <p class="text-xs text-gray-500 leading-tight">Excellence in Education</p>
+                    </div>
+                </a>
+            </div>
+            <div>
+                <a href="index.html" class="btn-gold-sm text-white font-medium px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center group text-sm">
+                    <i class="fas fa-home mr-2 transform group-hover:-translate-x-0.5 transition-transform"></i>
+                    <span>Back Home</span>
+                    <i class="fas fa-arrow-right ml-2 opacity-0 transform -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative bg-navy overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-gradient-to-br from-yellow-500 to-transparent rounded-full -translate-x-32 -translate-y-32"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-yellow-500 to-transparent rounded-full translate-x-48 translate-y-48"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 py-16 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-3xl mb-8 shadow-2xl">
+                    <i class="fas fa-graduation-cap text-4xl text-yellow-600"></i>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Bergabunglah dengan
+                    <span class="block text-yellow-400 mt-2">Generasi Unggulan</span>
+                </h1>
+                <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                    Isi formulir pendaftaran dengan data yang lengkap dan benar untuk memulai perjalanan pendidikan terbaik Anda
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl">
+                        <p class="text-white text-sm font-medium"><i class="fas fa-calendar-check mr-2"></i> Periode: Jan - Jun 2026</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl">
+                        <p class="text-white text-sm font-medium"><i class="fas fa-clock mr-2"></i> Proses: 1x24 Jam</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl">
+                        <p class="text-white text-sm font-medium"><i class="fas fa-shield-alt mr-2"></i> Data Terjamin Aman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12 -mt-8 relative z-20">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column: Form -->
+            <div class="lg:col-span-2">
+                <div class="gradient-card shadow-2xl mb-8">
+                    <div class="p-2 bg-gradient-to-r from-navy to-blue-900">
+                        <div class="flex items-center justify-between px-8 py-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                            </div>
+                            <span class="text-white text-sm font-medium">Formulir Pendaftaran Siswa Baru</span>
+                            <div class="text-white text-sm font-medium">
+                                <span id="formProgress">0%</span> Terisi
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form (Tidak Diubah) -->
+                    <form id="formPendaftaran" class="p-8 md:p-10" enctype="multipart/form-data">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Nama Lengkap -->
+                            <div class="floating-label">
+                                <input type="text" id="nama" name="nama" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required>
+                                <label for="nama">
+                                    <i class="fas fa-user mr-2"></i>Nama Lengkap *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- NISN -->
+                            <div class="floating-label">
+                                <input type="text" id="nisn" name="nisn" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required
+                                       pattern="[0-9]{10}" title="NISN harus 10 digit angka">
+                                <label for="nisn">
+                                    <i class="fas fa-id-card mr-2"></i>NISN (10 digit) *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Tempat Lahir -->
+                            <div class="floating-label">
+                                <input type="text" id="tempat_lahir" name="tempat_lahir" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required>
+                                <label for="tempat_lahir">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>Tempat Lahir *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Tanggal Lahir -->
+                            <div class="floating-label">
+                                <input type="date" id="tanggal_lahir" name="tanggal_lahir" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       required>
+                                <label for="tanggal_lahir">
+                                    <i class="fas fa-calendar-alt mr-2"></i>Tanggal Lahir *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Jenis Kelamin -->
+                            <div class="floating-label">
+                                <select id="jenis_kelamin" name="jenis_kelamin" 
+                                        class="w-full px-5 py-4 rounded-xl appearance-none bg-white"
+                                        required>
+                                    <option value="" disabled selected></option>
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                                <label for="jenis_kelamin">
+                                    <i class="fas fa-venus-mars mr-2"></i>Jenis Kelamin *
+                                </label>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 pt-6 text-gray-700">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Asal Sekolah -->
+                            <div class="floating-label">
+                                <input type="text" id="asal_sekolah" name="asal_sekolah" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required>
+                                <label for="asal_sekolah">
+                                    <i class="fas fa-school mr-2"></i>Asal Sekolah *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="floating-label">
+                                <input type="email" id="email" name="email" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required>
+                                <label for="email">
+                                    <i class="fas fa-envelope mr-2"></i>Email *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Nomor HP -->
+                            <div class="floating-label">
+                                <input type="tel" id="nomor_hp" name="nomor_hp" 
+                                       class="w-full px-5 py-4 rounded-xl"
+                                       placeholder=" " required
+                                       pattern="[0-9]{10,13}" title="Nomor HP 10-13 digit">
+                                <label for="nomor_hp">
+                                    <i class="fas fa-phone-alt mr-2"></i>Nomor HP (WhatsApp) *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Pilihan Program -->
+                            <div class="floating-label">
+                                <select id="program" name="program" 
+                                        class="w-full px-5 py-4 rounded-xl appearance-none bg-white"
+                                        required>
+                                    <option value="" disabled selected></option>
+                                    <option value="sains_teknologi">Sains & Teknologi</option>
+                                    <option value="bahasa_budaya">Bahasa & Budaya</option>
+                                    <option value="entrepreneurship">Entrepreneurship</option>
+                                </select>
+                                <label for="program">
+                                    <i class="fas fa-graduation-cap mr-2"></i>Pilihan Program *
+                                </label>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 pt-6 text-gray-700">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Alamat (Full width) -->
+                            <div class="floating-label md:col-span-2">
+                                <textarea id="alamat" name="alamat" rows="4"
+                                          class="w-full px-5 py-4 rounded-xl"
+                                          placeholder=" " required></textarea>
+                                <label for="alamat">
+                                    <i class="fas fa-home mr-2"></i>Alamat Lengkap *
+                                </label>
+                                <div class="error text-red-500 text-sm mt-2 hidden flex items-center">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload Foto -->
+                            <div class="md:col-span-2">
+                                <div id="uploadArea" class="file-upload-area rounded-2xl p-8 text-center transition-all duration-300">
+                                    <div class="max-w-md mx-auto">
+                                        <div class="w-20 h-20 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                                            <i class="fas fa-cloud-upload-alt text-3xl text-yellow-600"></i>
+                                        </div>
+                                        <p class="font-semibold text-lg text-gray-800 mb-2">Upload Foto 3x4</p>
+                                        <p class="text-gray-500 mb-6">Format JPG/PNG, maksimal 2MB</p>
+                                        <div class="relative">
+                                            <input type="file" id="foto" name="foto" 
+                                                   accept="image/*"
+                                                   class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                                   required>
+                                            <div class="btn-gold text-white px-8 py-3 rounded-xl inline-flex items-center justify-center cursor-pointer">
+                                                <i class="fas fa-folder-open mr-2"></i>
+                                                Pilih File
+                                            </div>
+                                        </div>
+                                        <p id="fileName" class="text-sm text-gray-600 mt-4 hidden"></p>
+                                    </div>
+                                    <div class="error text-red-500 text-sm mt-4 hidden flex items-center justify-center">
+                                        <i class="fas fa-exclamation-circle mr-1"></i>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Section -->
+                        <div class="mt-12 pt-8 border-t border-gray-100 text-center">
+                            <div class="mb-6">
+                                <div class="inline-flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full">
+                                    <i class="fas fa-shield-alt text-blue-600"></i>
+                                    <span class="text-sm text-blue-700 font-medium">Data Anda terlindungi dan aman</span>
+                                </div>
+                            </div>
+                            <button type="submit" 
+                                    id="submitBtn"
+                                    class="btn-gold text-white px-16 py-5 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none relative">
+                                <span id="submitText">Kirim Pendaftaran</span>
+                                <i id="loadingIcon" class="fas fa-spinner fa-spin ml-3 hidden"></i>
+                                <i class="fas fa-paper-plane ml-3"></i>
+                            </button>
+                            <p class="text-gray-500 mt-6 flex items-center justify-center">
+                                <i class="fas fa-clock mr-2"></i>
+                                Data akan diproses dalam 1x24 jam. Anda akan menerima email konfirmasi.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Stats Section -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    <div class="stats-card p-6 text-center">
+                        <div class="text-3xl font-bold text-navy mb-2">1,245</div>
+                        <p class="text-gray-600 text-sm">Pendaftar Tahun Ini</p>
+                    </div>
+                    <div class="stats-card p-6 text-center">
+                        <div class="text-3xl font-bold text-navy mb-2">98%</div>
+                        <p class="text-gray-600 text-sm">Tingkat Kelulusan</p>
+                    </div>
+                    <div class="stats-card p-6 text-center">
+                        <div class="text-3xl font-bold text-navy mb-2">24</div>
+                        <p class="text-gray-600 text-sm">Program Unggulan</p>
+                    </div>
+                    <div class="stats-card p-6 text-center">
+                        <div class="text-3xl font-bold text-navy mb-2">50+</div>
+                        <p class="text-gray-600 text-sm">Fasilitas Modern</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Information -->
+            <div class="lg:col-span-1">
+                <!-- Timeline Section -->
+                <div class="gradient-card p-8 mb-8 shadow-xl">
+                    <h3 class="text-2xl font-bold text-navy mb-6 flex items-center">
+                        <i class="fas fa-calendar-day mr-3 text-yellow-600"></i>
+                        Alur Pendaftaran
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="timeline-item">
+                            <h4 class="font-bold text-gray-800">1. Isi Formulir</h4>
+                            <p class="text-gray-600 text-sm mt-1">Lengkapi data diri dengan benar pada form ini</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="font-bold text-gray-800">2. Verifikasi Data</h4>
+                            <p class="text-gray-600 text-sm mt-1">Tim kami akan memverifikasi data dalam 1x24 jam</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="font-bold text-gray-800">3. Pembayaran</h4>
+                            <p class="text-gray-600 text-sm mt-1">Lakukan pembayaran biaya pendaftaran</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="font-bold text-gray-800">4. Tes Seleksi</h4>
+                            <p class="text-gray-600 text-sm mt-1">Ikuti tes seleksi sesuai jadwal yang ditentukan</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="font-bold text-gray-800">5. Pengumuman</h4>
+                            <p class="text-gray-600 text-sm mt-1">Hasil seleksi akan diumumkan via email dan website</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="gradient-card p-8 mb-8 shadow-xl">
+                    <h3 class="text-2xl font-bold text-navy mb-6 flex items-center">
+                        <i class="fas fa-question-circle mr-3 text-yellow-600"></i>
+                        Pertanyaan Umum
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-100 pb-4">
+                            <label class="accordion-checkbox flex items-center justify-between cursor-pointer">
+                                <span class="font-semibold text-gray-800">Apakah data saya aman?</span>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </label>
+                            <div class="accordion-content mt-2">
+                                <p class="text-gray-600 text-sm">Ya, semua data yang Anda kirimkan dilindungi oleh sistem keamanan tingkat tinggi dan hanya digunakan untuk keperluan administrasi sekolah.</p>
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-100 pb-4">
+                            <label class="accordion-checkbox flex items-center justify-between cursor-pointer">
+                                <span class="font-semibold text-gray-800">Berapa lama proses verifikasi?</span>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </label>
+                            <div class="accordion-content mt-2">
+                                <p class="text-gray-600 text-sm">Proses verifikasi biasanya memakan waktu 1x24 jam kerja. Anda akan menerima email konfirmasi setelah data diverifikasi.</p>
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-100 pb-4">
+                            <label class="accordion-checkbox flex items-center justify-between cursor-pointer">
+                                <span class="font-semibold text-gray-800">Bagaimana jika salah input data?</span>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </label>
+                            <div class="accordion-content mt-2">
+                                <p class="text-gray-600 text-sm">Silakan hubungi call center kami di (021) 1234-5678 untuk melakukan koreksi data sebelum proses verifikasi dimulai.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="gradient-card p-8 shadow-xl">
+                    <h3 class="text-2xl font-bold text-navy mb-6 flex items-center">
+                        <i class="fas fa-headset mr-3 text-yellow-600"></i>
+                        Butuh Bantuan?
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone-alt text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Telepon</h4>
+                                <p class="text-gray-600">(021) 1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Email</h4>
+                                <p class="text-gray-600">pendaftaran@sekolahpro.edu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Jam Operasional</h4>
+                                <p class="text-gray-600">Senin - Jumat: 08.00 - 16.00 WIB</p>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <a href="https://wa.me/621234567890" target="_blank" class="btn-gold text-white w-full py-3 rounded-xl font-medium flex items-center justify-center">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i>
+                                Chat via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Programs Section -->
+    <div class="container mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-navy mb-4">Program Unggulan Kami</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Pilih program yang sesuai dengan minat dan bakat Anda untuk masa depan yang gemilang</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="gradient-card p-8 hover:shadow-2xl transition-all duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-flask text-2xl text-blue-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-navy mb-4">Sains & Teknologi</h3>
+                <p class="text-gray-600 mb-6">Program khusus untuk siswa yang tertarik dengan perkembangan sains dan teknologi terkini.</p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Laboratorium Modern
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Robotic & AI
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Kompetisi Nasional
+                    </li>
+                </ul>
+            </div>
+            <div class="gradient-card p-8 hover:shadow-2xl transition-all duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-language text-2xl text-purple-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-navy mb-4">Bahasa & Budaya</h3>
+                <p class="text-gray-600 mb-6">Mengembangkan kemampuan berbahasa asing dan apresiasi terhadap budaya internasional.</p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        5 Bahasa Asing
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Program Pertukaran
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Cultural Workshop
+                    </li>
+                </ul>
+            </div>
+            <div class="gradient-card p-8 hover:shadow-2xl transition-all duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-chart-line text-2xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-navy mb-4">Entrepreneurship</h3>
+                <p class="text-gray-600 mb-6">Membentuk jiwa wirausaha sejak dini dengan pendekatan praktis dan mentoring langsung.</p>
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Business Incubator
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Mentor Professional
+                    </li>
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Funding Support
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white pt-12 pb-8 relative">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-3 mb-6">
+                        <div class="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">SM</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold">SMK<span class="text-yellow-400">MBP</span></span>
+                            <p class="text-sm text-gray-300 leading-tight">Professional Education</p>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 text-sm">Membentuk generasi unggul melalui pendidikan berkualitas dengan fasilitas terbaik.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Tautan Cepat</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-yellow-400 transition">Beranda</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Program Studi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Fasilitas</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Galeri</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Informasi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Syarat Pendaftaran</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Biaya Pendidikan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">Jadwal Tes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Hubungi Kami</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mr-3"></i>
+                            <span class="text-gray-400 text-sm">Jl. Pendidikan No. 123, Jakarta Pusat</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone-alt text-yellow-400 mr-3"></i>
+                            <span class="text-gray-400 text-sm">(021) 1234-5678</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-400 mr-3"></i>
+                            <span class="text-gray-400 text-sm">info@sekolahpro.edu</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-600 hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-600 hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-600 hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-yellow-600 hover:transform hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2026 Sekolah Profesional Premium. Seluruh hak cipta dilindungi undang-undang.
+                    <span class="block mt-2">Formulir Pendaftaran Siswa Baru - Generasi Emas Indonesia</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-4 rounded-2xl shadow-2xl z-50 hidden overflow-hidden" style="animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);">
+        <div class="flex items-center">
+            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                <i class="fas fa-check-circle text-2xl"></i>
+            </div>
+            <div>
+                <p class="font-semibold text-lg" id="toastMessage">Pendaftaran Berhasil!</p>
+                <p class="text-sm opacity-90">Data Anda sedang diproses</p>
+            </div>
+            <button onclick="hideToast()" class="ml-6 text-white hover:text-gray-200 transition">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-white/40 to-transparent"></div>
+    </div>
+
+    <!-- Backend URL Configuration Modal -->
+    <div id="configModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="glass-card rounded-3xl p-8 max-w-md w-full transform transition-all duration-300 scale-95 opacity-0">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl flex items-center justify-center mr-4">
+                    <i class="fas fa-cogs text-xl text-yellow-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-navy">Konfigurasi Backend</h3>
+            </div>
+            
+            <p class="text-gray-600 mb-2">Masukkan URL backend Flask Anda:</p>
+            <p class="text-sm text-gray-500 mb-6">Contoh: http://localhost:8000 atau https://your-domain.com</p>
+            
+            <div class="floating-label mb-6">
+                <input type="text" id="backendUrl" 
+                       placeholder="http://localhost:8000"
+                       class="w-full px-5 py-4 rounded-xl"
+                       value="http://localhost:8000">
+                <label for="backendUrl">
+                    <i class="fas fa-server mr-2"></i>URL Backend
+                </label>
+            </div>
+            
+            <div class="flex justify-end space-x-4">
+                <button onclick="testConnection()" class="px-5 py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition font-medium flex items-center">
+                    <i class="fas fa-wifi mr-2"></i>Test Koneksi
+                </button>
+                <button onclick="saveBackendConfig()" class="btn-gold text-white px-6 py-3 rounded-xl font-medium flex items-center">
+                    <i class="fas fa-save mr-2"></i>Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="form.js"></script>
+    
+    <script>
+        // File upload enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('foto');
+            const fileName = document.getElementById('fileName');
+            
+            uploadArea.addEventListener('click', function(e) {
+                if (e.target !== fileInput) {
+                    fileInput.click();
+                }
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                    fileName.classList.remove('hidden');
+                    uploadArea.classList.add('dragover');
+                    
+                    setTimeout(() => {
+                        uploadArea.classList.remove('dragover');
+                    }, 2000);
+                }
+            });
+            
+            // Progress calculation
+            const formInputs = document.querySelectorAll('#formPendaftaran input, #formPendaftaran select, #formPendaftaran textarea');
+            const formProgress = document.getElementById('formProgress');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('input', updateProgress);
+                input.addEventListener('change', updateProgress);
+            });
+            
+            function updateProgress() {
+                let filledCount = 0;
+                formInputs.forEach(input => {
+                    if (input.type === 'file') {
+                        if (input.files.length > 0) filledCount++;
+                    } else if (input.value.trim() !== '') {
+                        filledCount++;
+                    }
+                });
+                
+                const progress = Math.round((filledCount / formInputs.length) * 100);
+                formProgress.textContent = `${progress}%`;
+            }
+            
+            // Accordion functionality
+            const accordionCheckboxes = document.querySelectorAll('.accordion-checkbox');
+            accordionCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    const content = this.nextElementSibling;
+                    
+                    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                        content.style.maxHeight = '0';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+            
+            // Initialize config modal animation
+            const configModal = document.getElementById('configModal');
+            const modalContent = configModal.querySelector('.glass-card');
+            
+            window.showConfigModal = function() {
+                configModal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.style.transform = 'scale(1)';
+                    modalContent.style.opacity = '1';
+                }, 10);
+            }
+            
+            window.hideConfigModal = function() {
+                modalContent.style.transform = 'scale(0.95)';
+                modalContent.style.opacity = '0';
+                setTimeout(() => {
+                    configModal.classList.add('hidden');
+                }, 300);
+            }
+            
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+    
+</body>
+</html>
