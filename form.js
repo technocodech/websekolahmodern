@@ -1,7 +1,7 @@
 // script.js - Untuk Form Pendaftaran Sekolah Profesional Premium
 
 // Konfigurasi Backend
-let BACKEND_URL = localStorage.getItem('http://0.0.0.0:8000') || 'http://0.0.0.0:8000';
+let BACKEND_URL = localStorage.getItem('https://9758-114-10-113-162.ngrok-free.app') || 'https://9758-114-10-113-162.ngrok-free.app';
 
 // Elemen DOM
 const form = document.getElementById('formPendaftaran');
@@ -467,4 +467,5 @@ document.addEventListener('keydown', function(e) {
 console.log('%c🔧 Petunjuk Admin:', 'color: #D4AF37; font-weight: bold;');
 console.log('%c1. Tambahkan "?admin=true" di URL untuk akses admin', 'color: #4CAF50;');
 console.log('%c2. Atau gunakan shortcut keyboard: Ctrl+Shift+A', 'color: #4CAF50;');
+
 console.log('%c3. URL Backend saat ini:', 'color: #2196F3;', BACKEND_URL);
