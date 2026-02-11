@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi & Syarat Ketentuan - Sekolah Profesional Premium</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-navy: #0A1A3A;
+            --secondary-gold: #D4AF37;
+            --accent-gold: #FFD700;
+            --light-gold: #FFF8E1;
+            --dark-blue: #06122A;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Gold Gradient */
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #F4C430 100%);
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Button Styles */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Colors */
+        .bg-navy { background-color: var(--primary-navy); }
+        .text-navy { color: var(--primary-navy); }
+        
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: sticky;
+            top: 120px;
+        }
+        
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-link:hover, .sidebar-link.active {
+            border-left-color: #D4AF37;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+        }
+        
+        /* Content Styles */
+        .content-section {
+            scroll-margin-top: 100px;
+        }
+        
+        /* Table of Contents */
+        .toc-item {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .toc-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: #D4AF37;
+            border-radius: 50%;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 26, 58, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Info Box Styles */
+        .info-box {
+            border-left: 4px solid #D4AF37;
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+        
+        .warning-box {
+            border-left: 4px solid #e74c3c;
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+        
+        .success-box {
+            border-left: 4px solid #2ecc71;
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+        
+        /* Toggle Sections */
+        .toggle-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .toggle-content.open {
+            max-height: 2000px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            nav, .back-to-top, .sidebar-nav, .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-lg z-50" id="navbar">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center shadow-lg">
+                    <span class="text-white font-bold text-xl">SP</span>
+                </div>
+                <div>
+                    <span class="text-2xl font-bold text-navy">Sekolah<span class="gold-gradient-text">Pro</span></span>
+                    <p class="text-xs text-gray-500 -mt-1">Excellence in Education</p>
+                </div>
+            </a>
+            <div class="hidden lg:flex space-x-10 items-center">
+                <a href="index.html" class="text-navy font-medium hover:text-yellow-600 transition-all duration-300 relative group">
+                    Beranda
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="index.html#profil" class="text-navy font-medium hover:text-yellow-600 transition-all duration-300 relative group">
+                    Profil
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="index.html#program" class="text-navy font-medium hover:text-yellow-600 transition-all duration-300 relative group">
+                    Program
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="index.html#fasilitas" class="text-navy font-medium hover:text-yellow-600 transition-all duration-300 relative group">
+                    Fasilitas
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="faq.html" class="text-navy font-medium hover:text-yellow-600 transition-all duration-300 relative group">
+                    FAQ
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-600 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="form.html" class="btn-gold text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
+                    Daftar Sekarang
+                </a>
+            </div>
+            <button id="menuBtn" class="lg:hidden text-navy focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="flex flex-col h-full">
+            <div class="flex justify-between items-center p-6 border-b border-gray-700">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">SP</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold text-white">Sekolah<span class="gold-gradient-text">Pro</span></span>
+                    </div>
+                </a>
+                <button id="closeMenuBtn" class="text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-0 p-6 flex-grow">
+                <a href="index.html" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-home mr-4 text-yellow-400"></i> Beranda
+                </a>
+                <a href="index.html#profil" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-school mr-4 text-yellow-400"></i> Profil
+                </a>
+                <a href="index.html#program" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-book-open mr-4 text-yellow-400"></i> Program
+                </a>
+                <a href="index.html#fasilitas" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-wifi mr-4 text-yellow-400"></i> Fasilitas
+                </a>
+                <a href="faq.html" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-question-circle mr-4 text-yellow-400"></i> FAQ
+                </a>
+                <a href="privacy.html" class="py-4 border-b border-gray-700 text-white hover:text-yellow-400 transition flex items-center text-lg">
+                    <i class="fas fa-shield-alt mr-4 text-yellow-400"></i> Kebijakan Privasi
+                </a>
+                <a href="form.html" class="mt-8 py-4 btn-gold text-white rounded-xl text-lg font-semibold shadow-lg text-center">
+                    <i class="fas fa-user-plus mr-2"></i> Form Pendaftaran
+                </a>
+            </div>
+            <div class="p-6 border-t border-gray-700">
+                <div class="flex space-x-4 justify-center">
+                    <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-yellow-600 rounded-full flex items-center justify-center transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-blue-400 rounded-full flex items-center justify-center transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-red-600 rounded-full flex items-center justify-center transition">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-white to-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center bg-yellow-50 text-yellow-700 rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-shield-alt mr-2"></i> Legal & Compliance
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-navy mb-6">
+                    Kebijakan Privasi & <span class="gold-gradient-text">Syarat Ketentuan</span>
+                </h1>
+                
+                <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    Informasi penting mengenai bagaimana kami mengelola data Anda, hak dan kewajiban pengguna, serta ketentuan penggunaan layanan Sekolah Profesional.
+                </p>
+                
+                <!-- Last Updated -->
+                <div class="inline-flex items-center bg-gray-100 text-gray-700 rounded-lg px-4 py-2 mb-10">
+                    <i class="fas fa-calendar-alt mr-2 text-yellow-600"></i>
+                    <span>Terakhir diperbarui: <strong>15 Maret 2024</strong></span>
+                </div>
+                
+                <!-- Quick Navigation -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <a href="#privacy" class="btn-gold text-white px-6 py-3 rounded-full font-semibold inline-flex items-center">
+                        <i class="fas fa-user-shield mr-2"></i> Kebijakan Privasi
+                    </a>
+                    <a href="#terms" class="border-2 border-yellow-600 text-yellow-600 px-6 py-3 rounded-full font-semibold hover:bg-yellow-600 hover:text-white transition inline-flex items-center">
+                        <i class="fas fa-file-contract mr-2"></i> Syarat & Ketentuan
+                    </a>
+                    <a href="#cookies" class="border-2 border-gray-600 text-gray-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-600 hover:text-white transition inline-flex items-center">
+                        <i class="fas fa-cookie-bite mr-2"></i> Kebijakan Cookie
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- Sidebar Navigation -->
+                <div class="lg:w-1/4">
+                    <div class="sidebar-nav bg-white p-6 rounded-2xl shadow-lg border border-gray-100 no-print">
+                        <h3 class="text-xl font-bold text-navy mb-6 pb-3 border-b">Navigasi Halaman</h3>
+                        
+                        <div class="space-y-1">
+                            <a href="#privacy" class="sidebar-link active">
+                                <i class="fas fa-user-shield mr-3"></i> Kebijakan Privasi
+                            </a>
+                            <div class="ml-8 space-y-1 mt-2">
+                                <a href="#data-collection" class="sidebar-link text-sm">
+                                    Pengumpulan Data
+                                </a>
+                                <a href="#data-usage" class="sidebar-link text-sm">
+                                    Penggunaan Data
+                                </a>
+                                <a href="#data-protection" class="sidebar-link text-sm">
+                                    Perlindungan Data
+                                </a>
+                                <a href="#user-rights" class="sidebar-link text-sm">
+                                    Hak Pengguna
+                                </a>
+                            </div>
+                            
+                            <a href="#terms" class="sidebar-link">
+                                <i class="fas fa-file-contract mr-3"></i> Syarat & Ketentuan
+                            </a>
+                            <div class="ml-8 space-y-1 mt-2">
+                                <a href="#account-terms" class="sidebar-link text-sm">
+                                    Ketentuan Akun
+                                </a>
+                                <a href="#payment-terms" class="sidebar-link text-sm">
+                                    Pembayaran & Biaya
+                                </a>
+                                <a href="#conduct-terms" class="sidebar-link text-sm">
+                                    Tata Tertib
+                                </a>
+                                <a href="#termination" class="sidebar-link text-sm">
+                                    Penghentian Layanan
+                                </a>
+                            </div>
+                            
+                            <a href="#cookies" class="sidebar-link">
+                                <i class="fas fa-cookie-bite mr-3"></i> Kebijakan Cookie
+                            </a>
+                            
+                            <a href="#contact" class="sidebar-link">
+                                <i class="fas fa-headset mr-3"></i> Kontak & Pengaduan
+                            </a>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h4 class="font-bold text-navy mb-4">Dokumen Terkait</h4>
+                            <div class="space-y-3">
+                                <a href="faq.html" class="flex items-center text-gray-600 hover:text-yellow-600 transition">
+                                    <i class="fas fa-question-circle mr-3 text-yellow-600"></i>
+                                    <span>FAQ</span>
+                                </a>
+                                <a href="form.html" class="flex items-center text-gray-600 hover:text-yellow-600 transition">
+                                    <i class="fas fa-file-alt mr-3 text-yellow-600"></i>
+                                    <span>Formulir Pendaftaran</span>
+                                </a>
+                                <button onclick="window.print()" class="w-full flex items-center text-gray-600 hover:text-yellow-600 transition">
+                                    <i class="fas fa-print mr-3 text-yellow-600"></i>
+                                    <span>Cetak Halaman</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="lg:w-3/4">
+                    <!-- Kebijakan Privasi -->
+                    <div id="privacy" class="content-section mb-16">
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 gold-gradient rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-user-shield text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-navy">Kebijakan Privasi</h2>
+                                <p class="text-gray-600">Bagaimana kami melindungi dan mengelola data pribadi Anda</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Table of Contents -->
+                        <div class="info-box p-6 rounded-xl mb-8">
+                            <h4 class="font-bold text-navy mb-4 flex items-center">
+                                <i class="fas fa-list-ol mr-2 text-yellow-600"></i> Daftar Isi Kebijakan Privasi
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <div class="toc-item">
+                                        <a href="#data-collection" class="text-gray-700 hover:text-yellow-600">1. Pengumpulan Data Pribadi</a>
+                                    </div>
+                                    <div class="toc-item">
+                                        <a href="#data-usage" class="text-gray-700 hover:text-yellow-600">2. Penggunaan Data Pribadi</a>
+                                    </div>
+                                    <div class="toc-item">
+                                        <a href="#data-sharing" class="text-gray-700 hover:text-yellow-600">3. Berbagi Data dengan Pihak Ketiga</a>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="toc-item">
+                                        <a href="#data-protection" class="text-gray-700 hover:text-yellow-600">4. Perlindungan dan Keamanan Data</a>
+                                    </div>
+                                    <div class="toc-item">
+                                        <a href="#user-rights" class="text-gray-700 hover:text-yellow-600">5. Hak-Hak Anda atas Data Pribadi</a>
+                                    </div>
+                                    <div class="toc-item">
+                                        <a href="#policy-changes" class="text-gray-700 hover:text-yellow-600">6. Perubahan Kebijakan Privasi</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Introduction -->
+                        <div class="mb-10">
+                            <p class="text-gray-700 mb-6">
+                                Sekolah Profesional ("kami", "kita", "sekolah") berkomitmen untuk melindungi privasi dan data pribadi siswa, orang tua/wali, staf, dan semua pihak yang berinteraksi dengan kami. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi pribadi Anda.
+                            </p>
+                            <div class="warning-box p-4 rounded-lg">
+                                <p class="text-gray-700">
+                                    <strong><i class="fas fa-exclamation-triangle mr-2"></i>Penting:</strong> Dengan menggunakan layanan kami, Anda menyetujui pengumpulan dan penggunaan informasi sesuai dengan Kebijakan Privasi ini.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 1 -->
+                        <div id="data-collection" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">1</span>
+                                Pengumpulan Data Pribadi
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-4">Kami mengumpulkan informasi pribadi yang Anda berikan secara sukarela ketika:</p>
+                                <ul class="list-disc pl-5 text-gray-700 space-y-2 mb-6">
+                                    <li>Mengisi formulir pendaftaran siswa baru atau formulir lainnya</li>
+                                    <li>Menghubungi kami melalui telepon, email, atau media lainnya</li>
+                                    <li>Mengunjungi website kami dan menggunakan layanan online</li>
+                                    <li>Berpartisipasi dalam survei, penelitian, atau kegiatan sekolah</li>
+                                    <li>Mengakses fasilitas sekolah yang memerlukan identifikasi</li>
+                                </ul>
+                                
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-gray-800 mb-3">Jenis Data yang Kami Kumpulkan:</h4>
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div class="p-4 border border-gray-200 rounded-lg">
+                                            <h5 class="font-semibold text-navy mb-2">Data Identitas</h5>
+                                            <ul class="text-gray-600 text-sm space-y-1">
+                                                <li>Nama lengkap dan gelar</li>
+                                                <li>Tempat dan tanggal lahir</li>
+                                                <li>Alamat, email, nomor telepon</li>
+                                                <li>Foto dan identifikasi lainnya</li>
+                                            </ul>
+                                        </div>
+                                        <div class="p-4 border border-gray-200 rounded-lg">
+                                            <h5 class="font-semibold text-navy mb-2">Data Akademik</h5>
+                                            <ul class="text-gray-600 text-sm space-y-1">
+                                                <li>Riwayat pendidikan</li>
+                                                <li>Nilai dan prestasi akademik</li>
+                                                <li>Laporan perkembangan siswa</li>
+                                                <li>Sertifikat dan penghargaan</li>
+                                            </ul>
+                                        </div>
+                                        <div class="p-4 border border-gray-200 rounded-lg">
+                                            <h5 class="font-semibold text-navy mb-2">Data Kesehatan</h5>
+                                            <ul class="text-gray-600 text-sm space-y-1">
+                                                <li>Informasi kondisi kesehatan</li>
+                                                <li>Riwayat alergi dan pengobatan</li>
+                                                <li>Data vaksinasi</li>
+                                                <li>Catatan kesehatan khusus</li>
+                                            </ul>
+                                        </div>
+                                        <div class="p-4 border border-gray-200 rounded-lg">
+                                            <h5 class="font-semibold text-navy mb-2">Data Keuangan</h5>
+                                            <ul class="text-gray-600 text-sm space-y-1">
+                                                <li>Informasi pembayaran SPP</li>
+                                                <li>Riwayat transaksi keuangan</li>
+                                                <li>Data beasiswa dan bantuan</li>
+                                                <li>Informasi penanggung biaya</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-box p-4 rounded-lg">
+                                    <p class="text-gray-700 text-sm">
+                                        <i class="fas fa-info-circle mr-2 text-yellow-600"></i>
+                                        <strong>Data Sensitif:</strong> Data kesehatan dan informasi sensitif lainnya hanya dikumpulkan dengan persetujuan eksplisit dan digunakan semata-mata untuk kepentingan keselamatan dan kesejahteraan siswa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 2 -->
+                        <div id="data-usage" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">2</span>
+                                Penggunaan Data Pribadi
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-6">Data pribadi yang kami kumpulkan digunakan untuk tujuan berikut:</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-graduation-cap text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800 mb-2">Layanan Pendidikan</h4>
+                                            <p class="text-gray-700">Memproses pendaftaran, menyelenggarakan pembelajaran, mengevaluasi perkembangan akademik, dan memberikan sertifikasi.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-comments text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800 mb-2">Komunikasi</h4>
+                                            <p class="text-gray-700">Mengirim informasi penting, pengumuman sekolah, laporan perkembangan siswa, dan merespons pertanyaan atau permintaan.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-shield-alt text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800 mb-2">Keamanan dan Keselamatan</h4>
+                                            <p class="text-gray-700">Memastikan keamanan lingkungan sekolah, mengelola akses ke fasilitas, dan merespons keadaan darurat.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start">
+                                        <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                            <i class="fas fa-chart-line text-yellow-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-gray-800 mb-2">Pengembangan Layanan</h4>
+                                            <p class="text-gray-700">Meningkatkan kualitas pendidikan, melakukan penelitian internal, dan mengembangkan program yang lebih baik.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 warning-box p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <strong><i class="fas fa-ban mr-2"></i>Kami Tidak Akan:</strong> Menjual, menyewakan, atau memperdagangkan data pribadi Anda kepada pihak ketiga untuk tujuan pemasaran tanpa persetujuan eksplisit Anda.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 3 -->
+                        <div id="data-sharing" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">3</span>
+                                Berbagi Data dengan Pihak Ketiga
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-6">Dalam kondisi tertentu, kami dapat membagikan data pribadi dengan:</p>
+                                
+                                <div class="overflow-x-auto mb-6">
+                                    <table class="w-full border-collapse border border-gray-200">
+                                        <thead>
+                                            <tr class="bg-gray-50">
+                                                <th class="border border-gray-300 p-3 text-left">Pihak Ketiga</th>
+                                                <th class="border border-gray-300 p-3 text-left">Tujuan Pembagian</th>
+                                                <th class="border border-gray-300 p-3 text-left">Data yang Dibagikan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border border-gray-300 p-3">Pemerintah/Otoritas</td>
+                                                <td class="border border-gray-300 p-3">Pemenuhan kewajiban hukum dan regulasi pendidikan</td>
+                                                <td class="border border-gray-300 p-3">Data identitas dan akademik</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 p-3">Institusi Pendidikan Mitra</td>
+                                                <td class="border border-gray-300 p-3">Program pertukaran pelajar dan kompetisi</td>
+                                                <td class="border border-gray-300 p-3">Data akademik dan prestasi</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 p-3">Penyedia Layanan</td>
+                                                <td class="border border-gray-300 p-3">Dukungan teknis, keamanan, dan operasional</td>
+                                                <td class="border border-gray-300 p-3">Data terbatas sesuai kebutuhan</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 p-3">Orang Tua/Wali</td>
+                                                <td class="border border-gray-300 p-3">Laporan perkembangan dan komunikasi</td>
+                                                <td class="border border-gray-300 p-3">Data akademik dan perkembangan</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="info-box p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <i class="fas fa-handshake mr-2 text-yellow-600"></i>
+                                        <strong>Perjanjian Kerahasiaan:</strong> Semua pihak ketiga yang menerima data pribadi wajib menandatangani perjanjian kerahasiaan dan hanya menggunakan data untuk tujuan yang telah disepakati.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 4 -->
+                        <div id="data-protection" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">4</span>
+                                Perlindungan dan Keamanan Data
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-6">Kami menerapkan langkah-langkah keamanan teknis dan organisasional untuk melindungi data pribadi Anda:</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="p-5 border border-gray-200 rounded-xl">
+                                        <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                            <i class="fas fa-lock text-white"></i>
+                                        </div>
+                                        <h4 class="font-bold text-navy mb-3">Keamanan Teknis</h4>
+                                        <ul class="text-gray-700 space-y-2">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Enkripsi data sensitif dalam penyimpanan dan transmisi</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Firewall dan sistem deteksi intrusi</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Autentikasi multi-faktor untuk akses sensitif</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Pemantauan keamanan 24/7</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="p-5 border border-gray-200 rounded-xl">
+                                        <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center mb-4">
+                                            <i class="fas fa-user-shield text-white"></i>
+                                        </div>
+                                        <h4 class="font-bold text-navy mb-3">Keamanan Organisasional</h4>
+                                        <ul class="text-gray-700 space-y-2">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Pelatihan kesadaran privasi untuk staf</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Kebijakan akses berbasis peran (role-based)</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Audit keamanan berkala</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                                <span>Prosedur respons insiden kebocoran data</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="warning-box p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <strong><i class="fas fa-clock mr-2"></i>Retensi Data:</strong> Kami menyimpan data pribadi hanya selama diperlukan untuk memenuhi tujuan pengumpulannya atau sesuai dengan persyaratan hukum. Data siswa disimpan minimal selama 10 tahun setelah kelulusan atau keluarnya siswa dari sekolah.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 5 -->
+                        <div id="user-rights" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">5</span>
+                                Hak-Hak Anda atas Data Pribadi
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-6">Sebagai pemilik data, Anda memiliki hak-hak berikut:</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-eye mr-2 text-yellow-600"></i> Hak Akses
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak mengakses dan menerima salinan data pribadi Anda yang kami proses.</p>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-edit mr-2 text-yellow-600"></i> Hak Perbaikan
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak meminta perbaikan data pribadi yang tidak akurat atau tidak lengkap.</p>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-trash-alt mr-2 text-yellow-600"></i> Hak Penghapusan
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak meminta penghapusan data pribadi dalam kondisi tertentu.</p>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-ban mr-2 text-yellow-600"></i> Hak Pembatasan
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak meminta pembatasan pemrosesan data pribadi Anda.</p>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-file-export mr-2 text-yellow-600"></i> Hak Portabilitas
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak menerima data pribadi Anda dalam format terstruktur untuk dialihkan ke pihak lain.</p>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h4 class="font-bold text-navy mb-2 flex items-center">
+                                            <i class="fas fa-hand-paper mr-2 text-yellow-600"></i> Hak Keberatan
+                                        </h4>
+                                        <p class="text-gray-700 text-sm">Anda berhak menolak pemrosesan data pribadi untuk tujuan tertentu.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-box p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <i class="fas fa-envelope mr-2 text-yellow-600"></i>
+                                        <strong>Pengajuan Hak:</strong> Untuk mengajukan permintaan terkait hak privasi Anda, silakan hubungi Officer Perlindungan Data kami di <strong>privacy@sekolahpro.sch.id</strong>. Kami akan merespons dalam waktu 30 hari kerja.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 6 -->
+                        <div id="policy-changes" class="mb-10">
+                            <h3 class="text-2xl font-bold text-navy mb-4 flex items-center">
+                                <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-3">6</span>
+                                Perubahan Kebijakan Privasi
+                            </h3>
+                            <div class="ml-11">
+                                <p class="text-gray-700 mb-6">
+                                    Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan perubahan dalam praktik kami atau untuk alasan operasional, hukum, atau peraturan lainnya. Versi terbaru akan selalu tersedia di halaman ini dengan tanggal pembaruan yang diperbarui.
+                                </p>
+                                
+                                <div class="success-box p-4 rounded-lg">
+                                    <p class="text-gray-700">
+                                        <strong><i class="fas fa-bell mr-2"></i>Pemberitahuan Perubahan:</strong> Untuk perubahan material yang memengaruhi hak atau kewajiban Anda, kami akan memberikan pemberitahuan yang jelas melalui email atau pengumuman di website setidaknya 30 hari sebelum perubahan berlaku.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div id="terms" class="content-section mb-16">
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 bg-navy rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-file-contract text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-navy">Syarat & Ketentuan</h2>
+                                <p class="text-gray-600">Ketentuan penggunaan layanan Sekolah Profesional</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Introduction -->
+                        <div class="warning-box p-6 rounded-xl mb-10">
+                            <p class="text-gray-700">
+                                <strong><i class="fas fa-exclamation-circle mr-2"></i>Perhatian:</strong> Dengan mendaftar, menggunakan layanan, atau mengakses fasilitas Sekolah Profesional, Anda setuju untuk terikat oleh Syarat dan Ketentuan ini. Silakan baca dengan seksama sebelum melanjutkan.
+                            </p>
+                        </div>
+                        
+                        <!-- Toggleable Sections -->
+                        <div class="space-y-6">
+                            <!-- Section 1 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-1">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">1</span>
+                                        <h3 class="text-xl font-bold text-navy">Ketentuan Umum</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-1"></i>
+                                </button>
+                                <div class="toggle-content" id="content-section-1">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">1.1 Penerimaan Ketentuan</h4>
+                                                <p class="text-gray-700">Dengan mengakses dan menggunakan layanan Sekolah Profesional, Anda menerima dan setuju untuk terikat oleh Syarat dan Ketentuan ini serta semua peraturan dan kebijakan yang terkait.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">1.2 Perubahan Ketentuan</h4>
+                                                <p class="text-gray-700">Sekolah berhak untuk mengubah, memodifikasi, menambah, atau menghapus bagian dari Syarat dan Ketentuan ini kapan saja. Perubahan akan efektif segera setelah diposting di website sekolah.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">1.3 Kepatuhan Hukum</h4>
+                                                <p class="text-gray-700">Semua kegiatan di lingkungan sekolah harus mematuhi hukum dan peraturan yang berlaku di Indonesia, termasuk tetapi tidak terbatas pada peraturan pendidikan, perlindungan anak, dan hak kekayaan intelektual.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">1.4 Bahasa</h4>
+                                                <p class="text-gray-700">Syarat dan Ketentuan ini dibuat dalam Bahasa Indonesia. Jika terdapat perbedaan antara versi Bahasa Indonesia dan terjemahan lainnya, versi Bahasa Indonesia yang akan berlaku.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 2 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-2">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">2</span>
+                                        <h3 class="text-xl font-bold text-navy">Pendaftaran & Penerimaan Siswa</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-2"></i>
+                                </button>
+                                <div class="toggle-content" id="content-section-2">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">2.1 Persyaratan Pendaftaran</h4>
+                                                <p class="text-gray-700 mb-3">Calon siswa harus memenuhi persyaratan berikut:</p>
+                                                <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                                                    <li>Usia sesuai dengan tingkat pendidikan yang dipilih</li>
+                                                    <li>Memiliki kemampuan akademik yang memadai berdasarkan tes masuk</li>
+                                                    <li>Sehat jasmani dan rohani berdasarkan surat keterangan dokter</li>
+                                                    <li>Bersedia mematuhi semua peraturan dan tata tertib sekolah</li>
+                                                    <li>Orang tua/wali bersedia menandatangani perjanjian pendidikan</li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">2.2 Proses Seleksi</h4>
+                                                <p class="text-gray-700">Penerimaan siswa dilakukan melalui proses seleksi yang meliputi tes akademik, wawancara, dan penilaian dokumen. Keputusan panitia seleksi bersifat mutlak dan tidak dapat diganggu gugat.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">2.3 Pendaftaran Ulang</h4>
+                                                <p class="text-gray-700">Siswa yang telah diterima harus melakukan pendaftaran ulang dengan melunasi biaya pendaftaran dan menyelesaikan administrasi lainnya dalam waktu yang ditentukan. Kelalaian dapat mengakibatkan pembatalan penerimaan.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">2.4 Keabsahan Dokumen</h4>
+                                                <p class="text-gray-700">Sekolah berhak membatalkan penerimaan siswa jika ditemukan pemalsuan dokumen atau pemberian informasi yang tidak benar selama proses pendaftaran.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 3 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-3">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">3</span>
+                                        <h3 class="text-xl font-bold text-navy">Hak & Kewajiban Siswa</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-3"></i>
+                                </button>
+                                <div class="toggle-content" id="content-section-3">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="grid md:grid-cols-2 gap-6">
+                                            <div>
+                                                <h4 class="font-bold text-navy mb-4">Hak Siswa</h4>
+                                                <ul class="space-y-3">
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Mendapatkan pendidikan berkualitas sesuai kurikulum</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Menggunakan fasilitas sekolah yang tersedia</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Mendapatkan penilaian yang adil dan transparan</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Mengajukan keberatan melalui prosedur yang berlaku</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Mengikuti kegiatan ekstrakurikuler yang disediakan</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-navy mb-4">Kewajiban Siswa</h4>
+                                                <ul class="space-y-3">
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Mematuhi semua peraturan dan tata tertib sekolah</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Menghormati guru, staf, dan sesama siswa</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Menjaga nama baik sekolah di dalam dan luar lingkungan sekolah</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Merawat fasilitas dan sarana sekolah</span>
+                                                    </li>
+                                                    <li class="flex items-start">
+                                                        <i class="fas fa-exclamation-circle text-yellow-500 mr-2 mt-1"></i>
+                                                        <span class="text-gray-700">Membayar biaya pendidikan tepat waktu</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 4 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-4">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">4</span>
+                                        <h3 class="text-xl font-bold text-navy">Pembayaran & Keuangan</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-4"></i>
+                                </button>
+                                <div class="toggle-content" id="content-section-4">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">4.1 Komponen Biaya</h4>
+                                                <p class="text-gray-700 mb-3">Biaya pendidikan terdiri dari:</p>
+                                                <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                                                    <li><strong>Uang Pangkal:</strong> Dibayar sekali saat pendaftaran ulang</li>
+                                                    <li><strong>SPP Bulanan:</strong> Dibayar setiap bulan sesuai jadwal</li>
+                                                    <li><strong>Biaya Kegiatan:</strong> Untuk kegiatan akademik dan non-akademik</li>
+                                                    <li><strong>Biaya Lainnya:</strong> Seragam, buku, dan fasilitas pendukung</li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">4.2 Jadwal Pembayaran</h4>
+                                                <p class="text-gray-700">SPP bulanan harus dibayar paling lambat tanggal 10 setiap bulannya. Keterlambatan pembayaran lebih dari 30 hari dapat dikenakan denda administratif sebesar 2% per bulan.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">4.3 Kebijakan Pengembalian Dana</h4>
+                                                <p class="text-gray-700">Uang pangkal dan biaya lainnya tidak dapat dikembalikan (non-refundable) kecuali dalam kondisi khusus yang disetujui oleh direktur sekolah. SPP yang telah dibayar tidak dapat dikembalikan jika siswa keluar di tengah bulan.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">4.4 Beasiswa dan Bantuan</h4>
+                                                <p class="text-gray-700">Penerima beasiswa harus mempertahankan prestasi akademik dan perilaku yang baik. Kegagalan memenuhi persyaratan beasiswa dapat mengakibatkan pencabutan bantuan.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 5 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-5">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">5</span>
+                                        <h3 class="text-xl font-bold text-navy">Disiplin & Sanksi</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-5"></i>
+                                </button>
+                                <div class="toggle-content" id="content-section-5">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">5.1 Pelanggaran Ringan</h4>
+                                                <p class="text-gray-700">Pelanggaran ringan meliputi keterlambatan, tidak memakai seragam lengkap, dan pelanggaran tata tertib kelas. Sanksi berupa peringatan lisan, tertulis, atau tugas tambahan.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">5.2 Pelanggaran Sedang</h4>
+                                                <p class="text-gray-700">Pelanggaran sedang meliputi bolos sekolah, tidak mengerjakan tugas, dan perilaku tidak sopan. Sanksi dapat berupa skorsing 1-3 hari dan pemanggilan orang tua.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">5.3 Pelanggaran Berat</h4>
+                                                <p class="text-gray-700">Pelanggaran berat meliputi perkelahian, pelecehan, pencurian, penggunaan narkoba, dan tindakan kriminal lainnya. Sanksi dapat berupa skorsing panjang atau dikeluarkan dari sekolah.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">5.4 Proses Disiplin</h4>
+                                                <p class="text-gray-700">Setiap kasus pelanggaran akan ditangani oleh komite disiplin sekolah melalui proses yang adil dan transparan. Siswa dan orang tua berhak didengar sebelum keputusan akhir diambil.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Section 6 -->
+                            <div class="border border-gray-200 rounded-xl overflow-hidden">
+                                <button class="w-full text-left p-6 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center" id="toggle-section-6">
+                                    <div class="flex items-center">
+                                        <span class="w-8 h-8 bg-navy text-white rounded-full flex items-center justify-center mr-4">6</span>
+                                        <h3 class="text-xl font-bold text-navy">Penghentian Layanan</h3>
+                                    </div>
+                                    <i class="fas fa-chevron-down transition" id="icon-section-6"></i>
+                                </button>
+                                <div class="toggle-content open" id="content-section-6">
+                                    <div class="p-6 border-t border-gray-200">
+                                        <div class="space-y-4">
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">6.1 Pengunduran Diri</h4>
+                                                <p class="text-gray-700">Orang tua/wali dapat mengajukan pengunduran diri siswa dengan mengisi formulir resmi dan melunasi semua kewajiban keuangan. Pengunduran diri hanya dapat diproses di akhir semester kecuali kondisi khusus.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">6.2 Dikeluarkan dari Sekolah</h4>
+                                                <p class="text-gray-700">Sekolah berhak mengeluarkan siswa karena pelanggaran berat, kegagalan akademik yang berkelanjutan, atau ketidakmampuan memenuhi kewajiban keuangan setelah peringatan berulang.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">6.3 Prosedur Keluar</h4>
+                                                <p class="text-gray-700">Siswa yang keluar harus mengembalikan semua barang milik sekolah, menyelesaikan administrasi, dan mendapatkan surat keterangan pindah atau keluar. Raport dan ijazah hanya diberikan setelah semua kewajiban dipenuhi.</p>
+                                            </div>
+                                            
+                                            <div>
+                                                <h4 class="font-bold text-gray-800 mb-2">6.4 Pengalihan Hak</h4>
+                                                <p class="text-gray-700">Hak untuk menggunakan fasilitas dan layanan sekolah tidak dapat dialihkan kepada pihak lain tanpa persetujuan tertulis dari sekolah.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cookie Policy -->
+                    <div id="cookies" class="content-section mb-16">
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 bg-yellow-600 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-cookie-bite text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-navy">Kebijakan Cookie</h2>
+                                <p class="text-gray-600">Penggunaan cookie dan teknologi pelacakan di website kami</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="info-box p-6 rounded-xl">
+                                <h4 class="font-bold text-navy mb-3">Apa Itu Cookie?</h4>
+                                <p class="text-gray-700">Cookie adalah file teks kecil yang disimpan di perangkat Anda ketika Anda mengunjungi website. Cookie membantu website mengingat informasi tentang kunjungan Anda, yang dapat membuatnya lebih mudah untuk mengunjungi kembali situs dan membuat situs lebih berguna bagi Anda.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold text-navy mb-4">Jenis Cookie yang Kami Gunakan</h4>
+                                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                                    <div class="p-4 border border-gray-200 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">Cookie Esensial</h5>
+                                        <p class="text-gray-700 text-sm">Diperlukan untuk operasional website, seperti navigasi dan akses ke area aman. Website tidak dapat berfungsi dengan baik tanpa cookie ini.</p>
+                                    </div>
+                                    <div class="p-4 border border-gray-200 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">Cookie Preferensi</h5>
+                                        <p class="text-gray-700 text-sm">Mengingat pilihan Anda seperti bahasa, wilayah, dan pengaturan aksesibilitas untuk meningkatkan pengalaman pengguna.</p>
+                                    </div>
+                                    <div class="p-4 border border-gray-200 rounded-lg">
+                                        <h5 class="font-bold text-navy mb-2">Cookie Statistik</h5>
+                                        <p class="text-gray-700 text-sm">Membantu kami memahami bagaimana pengguna berinteraksi dengan website melalui pengumpulan dan pelaporan informasi anonim.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold text-navy mb-4">Mengelola Cookie</h4>
+                                <p class="text-gray-700 mb-4">Anda dapat mengontrol dan/atau menghapus cookie sesuai keinginan. Anda dapat menghapus semua cookie yang sudah ada di komputer Anda dan mengatur sebagian besar browser untuk mencegah cookie ditempatkan.</p>
+                                
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h5 class="font-bold text-gray-800 mb-2">Browser Populer</h5>
+                                        <ul class="text-gray-700 text-sm space-y-1">
+                                            <li><a href="#" class="text-yellow-600 hover:underline">Google Chrome</a></li>
+                                            <li><a href="#" class="text-yellow-600 hover:underline">Mozilla Firefox</a></li>
+                                            <li><a href="#" class="text-yellow-600 hover:underline">Safari</a></li>
+                                            <li><a href="#" class="text-yellow-600 hover:underline">Microsoft Edge</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h5 class="font-bold text-gray-800 mb-2">Perlu Diingat</h5>
+                                        <p class="text-gray-700 text-sm">Jika Anda menonaktifkan cookie, beberapa fitur website mungkin tidak berfungsi dengan baik. Pengaturan cookie biasanya ditemukan di menu 'Preferensi' atau 'Tools' browser Anda.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Section -->
+                    <div id="contact" class="content-section">
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 gold-gradient rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-headset text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold text-navy">Kontak & Pengaduan</h2>
+                                <p class="text-gray-600">Hubungi kami untuk pertanyaan atau pengaduan terkait privasi dan ketentuan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-bold text-navy mb-4">Data Protection Officer</h4>
+                                <div class="p-5 border border-gray-200 rounded-xl">
+                                    <p class="text-gray-700 mb-3">Untuk pertanyaan terkait perlindungan data pribadi, hak privasi, atau pengaduan pelanggaran data, silakan hubungi:</p>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-user-tie text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">Budi Santoso, S.Kom., M.TI.</p>
+                                                <p class="text-gray-600 text-sm">Data Protection Officer</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-start">
+                                            <i class="fas fa-envelope text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">privacy@sekolahpro.sch.id</p>
+                                                <p class="text-gray-600 text-sm">Email Resmi</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-start">
+                                            <i class="fas fa-phone-alt text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">(021) 1234-5678 ext. 456</p>
+                                                <p class="text-gray-600 text-sm">Senin-Jumat, 09.00-16.00 WIB</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xl font-bold text-navy mb-4">Bantuan Hukum</h4>
+                                <div class="p-5 border border-gray-200 rounded-xl">
+                                    <p class="text-gray-700 mb-3">Untuk pertanyaan hukum atau perselisihan terkait Syarat dan Ketentuan:</p>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-balance-scale text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">Departemen Hukum Sekolah Profesional</p>
+                                                <p class="text-gray-600 text-sm">legal@sekolahpro.sch.id</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-start">
+                                            <i class="fas fa-file-contract text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">Formulir Pengaduan Online</p>
+                                                <p class="text-gray-600 text-sm">Tersedia di website untuk pengaduan resmi</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-start">
+                                            <i class="fas fa-map-marker-alt text-yellow-600 mr-3 mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold text-gray-800">Kantor Pusat</p>
+                                                <p class="text-gray-600 text-sm">Jl. Pendidikan No. 123, Jakarta Selatan</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 info-box p-6 rounded-xl">
+                            <h4 class="font-bold text-navy mb-3">Waktu Tanggapan</h4>
+                            <p class="text-gray-700 mb-3">Kami berusaha merespons semua pertanyaan dan pengaduan dalam waktu:</p>
+                            <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                                <li><strong>Pertanyaan umum:</strong> 3-5 hari kerja</li>
+                                <li><strong>Permintaan hak privasi:</strong> 30 hari kerja (sesuai regulasi)</li>
+                                <li><strong>Pengaduan serius:</strong> 7-14 hari kerja dengan konfirmasi penerimaan dalam 48 jam</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-14 h-14 gold-gradient rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-2xl">SP</span>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-bold">Sekolah<span class="gold-gradient-text">Pro</span></span>
+                            <p class="text-gray-400 text-sm -mt-1">Excellence in Education</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Mempersiapkan generasi unggul dengan pendidikan terbaik, teknologi terkini, dan pengembangan karakter untuk masa depan gemilang.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-yellow-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-400 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-red-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Link Cepat</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="index.html" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> Beranda</a></li>
+                        <li><a href="index.html#profil" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> Profil Sekolah</a></li>
+                        <li><a href="index.html#program" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> Program Pendidikan</a></li>
+                        <li><a href="index.html#fasilitas" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> Fasilitas</a></li>
+                        <li><a href="faq.html" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> FAQ</a></li>
+                        <li><a href="privacy.html" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-chevron-right text-yellow-400 mr-2 text-xs"></i> Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Dokumen Legal</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="privacy.html" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-user-shield text-yellow-400 mr-2"></i> Kebijakan Privasi</a></li>
+                        <li><a href="privacy.html#terms" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-file-contract text-yellow-400 mr-2"></i> Syarat & Ketentuan</a></li>
+                        <li><a href="privacy.html#cookies" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-cookie-bite text-yellow-400 mr-2"></i> Kebijakan Cookie</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-copyright text-yellow-400 mr-2"></i> Hak Cipta</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition flex items-center"><i class="fas fa-gavel text-yellow-400 mr-2"></i> Kode Etik</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Tetap Terinformasi</h4>
+                    <p class="text-gray-400 mb-4">Berlangganan newsletter kami untuk update terbaru tentang kebijakan dan perubahan penting.</p>
+                    <div class="flex mb-4">
+                        <input type="email" placeholder="Email Anda" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg w-full focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                        <button class="gold-gradient text-white px-4 py-3 rounded-r-lg font-semibold">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="text-gray-500 text-sm">Dengan berlangganan, Anda menyetujui Kebijakan Privasi kami.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-8 text-center text-gray-400">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p>&copy; 2024 Sekolah Profesional Premium. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="privacy.html" class="hover:text-yellow-400 transition">Kebijakan Privasi</a>
+                        <a href="privacy.html#terms" class="hover:text-yellow-400 transition">Syarat & Ketentuan</a>
+                        <a href="privacy.html#cookies" class="hover:text-yellow-400 transition">Kebijakan Cookie</a>
+                        <a href="sitemap.html" class="hover:text-yellow-400 transition">Peta Situs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMenuOpen = true;
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            isMenuOpen = false;
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (isMenuOpen && 
+                !mobileMenu.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                
+                isMenuOpen = false;
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close menu when clicking on a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('shadow-lg', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-white/95');
+            }
+        });
+
+        // Smooth scroll for anchor links with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                // Skip if it's not an anchor link
+                if (href === '#' || href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href;
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active state in sidebar
+                        document.querySelectorAll('.sidebar-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Toggle sections for Terms and Conditions
+        const toggleButtons = document.querySelectorAll('[id^="toggle-section-"]');
+        
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const sectionNumber = button.id.split('-').pop();
+                const content = document.getElementById(`content-section-${sectionNumber}`);
+                const icon = document.getElementById(`icon-section-${sectionNumber}`);
+                
+                content.classList.toggle('open');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Update sidebar active state on scroll
+        const sections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+                
+                // Also check for child links
+                const childLinks = link.parentElement.querySelectorAll('.sidebar-link.text-sm');
+                childLinks.forEach(childLink => {
+                    childLink.classList.remove('active');
+                    if (childLink.getAttribute('href') === `#${current}`) {
+                        childLink.classList.add('active');
+                        // Also activate parent
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Print functionality
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+
+        // Initialize first section as open
+        document.addEventListener('DOMContentLoaded', () => {
+            // Open first toggle section
+            const firstToggle = document.getElementById('content-section-6');
+            if (firstToggle) {
+                firstToggle.classList.add('open');
+                const firstIcon = document.getElementById('icon-section-6');
+                if (firstIcon) {
+                    firstIcon.classList.remove('fa-chevron-down');
+                    firstIcon.classList.add('fa-chevron-up');
+                }
+            }
+            
+            // Highlight current section in sidebar on page load
+            const hash = window.location.hash;
+            if (hash) {
+                const targetLink = document.querySelector(`.sidebar-link[href="${hash}"]`);
+                if (targetLink) {
+                    targetLink.classList.add('active');
+                    
+                    // If it's a child link, also activate parent
+                    if (targetLink.classList.contains('text-sm')) {
+                        const parentSection = targetLink.closest('.ml-8').previousElementSibling;
+                        if (parentSection) {
+                            parentSection.classList.add('active');
+                        }
+                    }
+                }
+            } else {
+                // Default to privacy section
+                const privacyLink = document.querySelector('.sidebar-link[href="#privacy"]');
+                if (privacyLink) {
+                    privacyLink.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
